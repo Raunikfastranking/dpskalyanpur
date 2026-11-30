@@ -28,6 +28,14 @@ if (!empty($slug) && !empty($blogData22['data'])) {
     <meta name="description" content="<?= $selectedBlog ? htmlspecialchars($selectedBlog['meta_description']) : 'Blog Detail' ?>">
     <meta name="keywords" content="">
     <?php include "includes/head.php" ?>
+    <style>
+        /* Normalize Google-Docs-pasted CMS HTML: 'white-space: pre' and block
+           <p> inside <li> push text onto a new line below the bullet. */
+        .blog-content { white-space: normal; }
+        .blog-content [style*="white-space: pre"] { white-space: normal !important; }
+        .blog-content li > p { display: inline !important; margin: 0 !important; }
+        .blog-content table { border-collapse: collapse; }
+    </style>
 </head>
 
 <body>
@@ -78,9 +86,9 @@ if (!empty($slug) && !empty($blogData22['data'])) {
                     </h1>
 
                     <!-- MAIN DESCRIPTION -->
-                    <p class="text-[#70747F] text-[20px] mb-10">
-                        <?= $selectedBlog['main_description'] ?>
-                    </p>
+                    <div class="blog-content text-[#70747F] text-[20px] mb-10">
+                        <?= dps_cms_html($selectedBlog['main_description']) ?>
+                    </div>
 
                     <!-- BLOG SECTIONS -->
                     <?php foreach ($selectedBlog['blogdetails'] as $detail): ?>
@@ -94,9 +102,9 @@ if (!empty($slug) && !empty($blogData22['data'])) {
                                 <?= htmlspecialchars($detail['title']) ?>
                             </h2>
 
-                            <p class="w-[90%] text-[#70747F] text-[20px] mt-2">
-                                <?= $detail['description'] ?>
-                            </p>
+                            <div class="blog-content w-[90%] text-[#70747F] text-[20px] mt-2">
+                                <?= dps_cms_html($detail['description']) ?>
+                            </div>
 
                         </div>
                     <?php endforeach; ?>

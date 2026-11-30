@@ -257,7 +257,7 @@ foreach (($testimonial_data['data']['sections'] ?? []) as $sec) {
                                 <li class="tab-link" data-tab="tab-2">Video Testimonials</li>
                             </ul>
 
-                            <div id="tab-1" class="tab-content current Testimonials">
+                            <div id="tab-1" class="tab-content current Testimonials relative">
                                 <div class=" overflow-hidden mt-1" data-glide-el="track">
                                     <ul class="glide__slides">
                                         <?php
@@ -281,9 +281,23 @@ foreach (($testimonial_data['data']['sections'] ?? []) as $sec) {
                                         <?php } ?>
                                     </ul>
                                 </div>
+                                <!-- Controls -->
+                                <div class="absolute left-0 z-10 flex items-center justify-between w-full h-0 px-4 top-1/2"
+                                    data-glide-el="controls">
+                                    <button
+                                        class="inline-flex items-center justify-center relative right-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir="<" aria-label="prev slide">
+                                        <i class="fa-solid fa-angle-left"></i>
+                                    </button>
+                                    <button
+                                        class="inline-flex items-center justify-center relative left-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir=">" aria-label="next slide">
+                                        <i class="fa-solid fa-angle-right"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div id="tab-2" class="tab-content Testimonials2">
+                            <div id="tab-2" class="tab-content Testimonials2 relative">
                                 <div class=" overflow-hidden mt-1" data-glide-el="track">
                                     <ul
                                         class="mt-1 relative w-full overflow-hidden p-0 pb-5 whitespace-no-wrap flex gap-3 flex-no-wrap">
@@ -338,6 +352,20 @@ foreach (($testimonial_data['data']['sections'] ?? []) as $sec) {
                                      
 
                                     </ul>
+                                </div>
+                                <!-- Controls -->
+                                <div class="absolute left-0 z-10 flex items-center justify-between w-full h-0 px-4 top-1/2"
+                                    data-glide-el="controls">
+                                    <button
+                                        class="inline-flex items-center justify-center relative right-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir="<" aria-label="prev slide">
+                                        <i class="fa-solid fa-angle-left"></i>
+                                    </button>
+                                    <button
+                                        class="inline-flex items-center justify-center relative left-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir=">" aria-label="next slide">
+                                        <i class="fa-solid fa-angle-right"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>

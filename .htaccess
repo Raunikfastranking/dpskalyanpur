@@ -25,21 +25,25 @@ RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_URI} ^(.*/)fee-structure/?$ [NC]
 RewriteRule ^fee-structure/?$ %1fee-structure-page-kalyanpur [R=301,L]
 
-# Internally rewrite clean URLs to actual .php files (works in subfolders e.g. /dpskalyanpur/page)
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(.*)$ $1.php [L]
-
-# Friendly URL rewrites
-RewriteRule ^home index.php [NC,L]
-RewriteRule ^blog/([A-Za-z0-9-]+)  detail.php?slug=$1  [NC,L]
-RewriteRule ^view/([A-Za-z0-9-]+)  detail-view.php?slug=$1  [NC,L]
+# Friendly URL rewrites (must run BEFORE the generic .php rule below,
+# else 'blog/slug' hits the .php-append rule first and loops: blog.php exists)
+RewriteRule ^home/?$ index.php [NC,L]
+RewriteRule ^blog/([A-Za-z0-9-]+)/?$  detail.php?slug=$1  [NC,L]
+RewriteRule ^view/([A-Za-z0-9-]+)/?$  detail-view.php?slug=$1  [NC,L]
 
 # CMS menu slugs that don't match local filenames -> serve existing pages (URL unchanged)
 RewriteRule ^fee-structure-page-kalyanpur/?$ fee-structure.php [NC,L]
 RewriteRule ^documents-required-dpskalyanpur-admission/?$ admission-procedure.php [NC,L]
 RewriteRule ^annual-magazine/?$ magazine.php [NC,L]
+
+# Internally rewrite clean URLs to actual .php files (works in subfolders e.g. /dpskalyanpur/page)
+# NOTE: test the candidate path via DOCUMENT_ROOT+REQUEST_URI — REQUEST_FILENAME
+# drops the unmatched tail as path info (e.g. 'blog/x' -> '/var/www/html/blog'),
+# so '%{REQUEST_FILENAME}.php -f' wrongly matches blog.php and loops.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.php -f
+RewriteRule ^(.*)$ $1.php [L]
 
 # Enable compression
 <IfModule mod_deflate.c>

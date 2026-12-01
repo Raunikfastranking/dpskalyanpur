@@ -55,8 +55,8 @@
       font-size: revert !important;
       line-height: revert !important;
     }
-    main img { max-width: 100%; height: auto; }
-    main blockquote { margin-left: 0 !important; margin-right: 0 !important; }
+    main img, .main img { max-width: 100%; height: auto; }
+    main blockquote, .main blockquote { margin-left: 0 !important; margin-right: 0 !important; }
     .dps-table-fit > table { font-size: 14px; table-layout: fixed; }
     .dps-table-fit > table col { width: auto !important; }
     .dps-table-fit th, .dps-table-fit td { padding: 8px 10px !important; width: auto !important; min-width: 0 !important; }

@@ -57,8 +57,15 @@
     }
     main img { max-width: 100%; height: auto; }
     main blockquote { margin-left: 0 !important; margin-right: 0 !important; }
-    .dps-table-fit > table { font-size: 14px; }
-    .dps-table-fit th, .dps-table-fit td { padding: 8px 10px !important; }
+    .dps-table-fit > table { font-size: 14px; table-layout: fixed; }
+    .dps-table-fit > table col { width: auto !important; }
+    .dps-table-fit th, .dps-table-fit td { padding: 8px 10px !important; width: auto !important; min-width: 0 !important; }
+    .dps-table-fit td img, .dps-table-fit th img { max-width: 100%; height: auto; }
+    /* nested Excel-export tables inside cells: cell width pe fit karo */
+    .dps-table-fit table table, .dps-table-scroll table table { width: 100% !important; max-width: 100% !important; min-width: 0 !important; table-layout: fixed !important; }
+    .dps-table-fit table table col, .dps-table-scroll table table col { width: auto !important; }
+    .dps-table-fit table table th, .dps-table-fit table table td,
+    .dps-table-scroll table table th, .dps-table-scroll table table td { width: auto !important; min-width: 0 !important; padding: 2px 4px !important; }
   }
   .list-none { list-style: none; margin: 0; padding: 0; }
   #esuccessPopup.hidden,

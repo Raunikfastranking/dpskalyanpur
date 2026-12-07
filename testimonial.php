@@ -1,7 +1,28 @@
 <?php
 include "includes/apis.php";
-// print_r($testimonial_data['data']['sections'][2]['resolved_content']['media'][0]);
-   $videos = $testimonial_data['data']['sections'][2]['resolved_content']['media'] ?? [];
+
+// Video testimonials: collect from every section — media[] items, video_url field,
+// aur content HTML me pasted YouTube/Vimeo links bhi (CMS jis bhi field me attach kare)
+$videos = [];
+foreach (($testimonial_data['data']['sections'] ?? []) as $sec) {
+    $rc = $sec['resolved_content'] ?? [];
+    foreach (($rc['media'] ?? []) as $m) {
+        if (!empty($m['media_url'])) {
+            $videos[] = $m;
+        } elseif (!empty($m['media_file'])) {
+            $videos[] = ['media_url' => $m['media_file'], 'caption' => $m['caption'] ?? ''];
+        }
+    }
+    if (!empty($rc['video_url'])) {
+        $videos[] = ['media_url' => $rc['video_url'], 'caption' => $rc['title'] ?? ''];
+    }
+    $contentHtml = $sec['content'] ?? '';
+    if (is_string($contentHtml) && preg_match_all('#https?://(?:www\.)?(?:youtube\.com/[^\s"\'<]+|youtu\.be/[A-Za-z0-9_-]+|vimeo\.com/\d+|instagram\.com/(?:reel|reels|p|tv)/[A-Za-z0-9_-]+|fb\.watch/[A-Za-z0-9_-]+|facebook\.com/[^\s"\'<]+)#i', $contentHtml, $mm)) {
+        foreach ($mm[0] as $u) {
+            $videos[] = ['media_url' => $u, 'caption' => ''];
+        }
+    }
+}
 ?>
 <html lang="en">
 
@@ -185,7 +206,7 @@ include "includes/apis.php";
     <?php include "includes/header.php" ?>
 
     <div class="main relative  mb-[40px] sm:mb-[120px] ">
-        <div class="bg-[url('assets/images/building.webp')] bg-top flex items-center text-center h-[300px]">
+        <div class="bg-[url('assets/images/building.webp')] bg-top flex items-center text-center h-[300px] bg-cover bg-no-repeat">
             <div>
                 <h1
                     class="text-[32px] sm:hidden block font-[700] text-white text-left pl-4 mb-5 sm:mb-8 hr-line relative leading-9">
@@ -236,7 +257,7 @@ include "includes/apis.php";
                                 <li class="tab-link" data-tab="tab-2">Video Testimonials</li>
                             </ul>
 
-                            <div id="tab-1" class="tab-content current Testimonials">
+                            <div id="tab-1" class="tab-content current Testimonials relative">
                                 <div class=" overflow-hidden mt-1" data-glide-el="track">
                                     <ul class="glide__slides">
                                         <?php
@@ -260,9 +281,23 @@ include "includes/apis.php";
                                         <?php } ?>
                                     </ul>
                                 </div>
+                                <!-- Controls -->
+                                <div class="absolute left-0 z-10 flex items-center justify-between w-full h-0 px-4 top-1/2"
+                                    data-glide-el="controls">
+                                    <button
+                                        class="inline-flex items-center justify-center relative right-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir="<" aria-label="prev slide">
+                                        <i class="fa-solid fa-angle-left"></i>
+                                    </button>
+                                    <button
+                                        class="inline-flex items-center justify-center relative left-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir=">" aria-label="next slide">
+                                        <i class="fa-solid fa-angle-right"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div id="tab-2" class="tab-content Testimonials2">
+                            <div id="tab-2" class="tab-content Testimonials2 relative">
                                 <div class=" overflow-hidden mt-1" data-glide-el="track">
                                     <ul
                                         class="mt-1 relative w-full overflow-hidden p-0 pb-5 whitespace-no-wrap flex gap-3 flex-no-wrap">
@@ -274,6 +309,9 @@ include "includes/apis.php";
                                         } else {
                                             foreach ($videos as $video) {
                                                 $videoUrl = trim($video["media_url"] ?? '');
+                                                if ($videoUrl !== '' && !preg_match('#^https?://#i', $videoUrl)) {
+                                                    $videoUrl = rtrim($api_url, '/') . '/' . ltrim($videoUrl, '/');
+                                                }
                                                 $embedUrl = "";
                                                 $isFile = false;
 
@@ -283,6 +321,11 @@ include "includes/apis.php";
                                                     $embedUrl = "https://www.youtube.com/embed/" . $matches[1];
                                                 } elseif (preg_match('#vimeo\.com/(\d+)#', $videoUrl, $matches)) {
                                                     $embedUrl = "https://player.vimeo.com/video/" . $matches[1];
+                                                } elseif (preg_match('#instagram\.com/(reel|reels|p|tv)/([A-Za-z0-9_-]+)#i', $videoUrl, $matches)) {
+                                                    $igType = strtolower($matches[1]) === 'reels' ? 'reel' : strtolower($matches[1]);
+                                                    $embedUrl = "https://www.instagram.com/" . $igType . "/" . $matches[2] . "/embed";
+                                                } elseif (preg_match('#(?:facebook\.com|fb\.watch)/#i', $videoUrl)) {
+                                                    $embedUrl = "https://www.facebook.com/plugins/video.php?href=" . urlencode($videoUrl) . "&show_text=false";
                                                 } elseif (preg_match('#\.(mp4|webm|ogg|mov)(\?.*)?$#i', $videoUrl)) {
                                                     $isFile = true;
                                                 }
@@ -314,6 +357,20 @@ include "includes/apis.php";
                                      
 
                                     </ul>
+                                </div>
+                                <!-- Controls -->
+                                <div class="absolute left-0 z-10 flex items-center justify-between w-full h-0 px-4 top-1/2"
+                                    data-glide-el="controls">
+                                    <button
+                                        class="inline-flex items-center justify-center relative right-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir="<" aria-label="prev slide">
+                                        <i class="fa-solid fa-angle-left"></i>
+                                    </button>
+                                    <button
+                                        class="inline-flex items-center justify-center relative left-[0px] hover:bg-[#FED72B] hover:text-white w-8 h-8 transition duration-300 border rounded-full lg:w-10 lg:h-10 text-slate-700 border-slate-700 hover:text-slate-900 hover:border-slate-900 focus-visible:outline-none bg-white/20"
+                                        data-glide-dir=">" aria-label="next slide">
+                                        <i class="fa-solid fa-angle-right"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>

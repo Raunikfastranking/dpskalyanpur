@@ -700,7 +700,14 @@ $headerPhoneNumbers = array_values(array_filter(array_map('trim', $headerPhoneNu
     <div class="hidden sm:block shrink-0">
         <ul class="flex items-center gap-4">
             <li>
-                -0stroke-linecap="round" stroke-linejoin="round" />
+                <a href="<?= $header_footer_data[0]['meta_data']['primary_cta_url'] ?? "" ?>"
+                    class="gap-1 flex items-center text-white transition-all  whitespace-nowrap">
+
+                    <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M15.5 12.3293L11.5 8.32928M15.5 12.3293L11.5 16.3293M15.5 12.3293H5.5M10.5 21.3293C11.6819 21.3293 12.8522 21.0965 13.9442 20.6442C15.0361 20.1919 16.0282 19.529 16.864 18.6932C17.6997 17.8575 18.3626 16.8654 18.8149 15.7734C19.2672 14.6815 19.5 13.5112 19.5 12.3293C19.5 11.1474 19.2672 9.97706 18.8149 8.88513C18.3626 7.7932 17.6997 6.80105 16.864 5.96532C16.0282 5.1296 15.0361 4.46666 13.9442 4.01437C12.8522 3.56208 11.6819 3.32928 10.5 3.32928"
+                            class=" transition-all group-hover:stroke-red-500" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
 
                     <?= $header_footer_data[0]['meta_data']['primary_cta_text'] ?? "" ?>

@@ -861,7 +861,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("table").forEach(function (table) {
         var wrapper = table.closest(".dps-table-scroll");
         if (!wrapper) {
-            if (table.closest("header, footer, nav, #popupForm")) return;
+            if (table.closest("header, footer, nav, #popupForm, .overflow-x-auto")) return;
             wrapper = document.createElement("div");
             wrapper.className = "dps-table-scroll";
             table.parentNode.insertBefore(wrapper, table);

@@ -86,7 +86,7 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <div>
+            <div class="-mt-10">
                   <?= $middle_stage_data['data']['sections'][2]['content'] ?? "" ?>
                </div>
         </div>

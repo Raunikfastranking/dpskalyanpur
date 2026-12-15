@@ -86,7 +86,11 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <?= $animation_data['data']['sections'][2]['content'] ?? "" ?>
+            <?php if (!empty($animation_data['data']['sections'][2]['content'])): ?>
+                <div class="-mt-10">
+                    <?= $animation_data['data']['sections'][2]['content'] ?>
+                </div>
+            <?php endif; ?>
         </div>
 
     </div>

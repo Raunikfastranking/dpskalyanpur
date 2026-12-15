@@ -71,12 +71,12 @@ include "includes/apis.php";
         <!-- <h2 class="text-blue-main font-[700] text-[36px] text-center">Board Examination Results</h2> -->
 
         <!-- Result – Class X -->
-        <div class="mt-8 mx-3 2xl:w-[1280px] lg:w-[1024px] md:w-[767px] sm:w-[640px] sm:mx-auto sm:px-5 px-3">
+        <div class="mx-3 2xl:w-[1280px] lg:w-[1024px] md:w-[767px] sm:w-[640px] sm:mx-auto sm:px-5 px-3">
               <?= $results_academic_data['data']['sections'][2]['content'] ?? "" ?>
         </div>
 
         <!-- Result – Class XII -->
-        <div class="mt-8 mx-3 2xl:w-[1280px] lg:w-[1024px] md:w-[767px] sm:w-[640px] sm:mx-auto sm:px-5 px-3 mb-10">
+        <div class="mx-3 2xl:w-[1280px] lg:w-[1024px] md:w-[767px] sm:w-[640px] sm:mx-auto sm:px-5 px-3 mb-10">
             <?= $results_academic_data['data']['sections'][3]['content'] ?? "" ?>
         </div>
 

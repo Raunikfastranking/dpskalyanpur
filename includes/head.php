@@ -40,6 +40,44 @@
   .dps-cms-content, .dps-cms-section .dps-cms-content { max-width: 100%; }
   .dps-cms-content img, .dps-cms-section img { max-width: 100%; height: auto; }
   .dps-cms-content table { border-collapse: collapse; }
+  /* CMS rich-text: editor jaisa formatting (headings, paragraph spacing, lists) frontend pe bhi.
+     .dps-cms-content = generic layout path; [class*="2xl:w-[1280px]"] = standard content-page container */
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h1,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h2,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h3,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h4,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h5,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h6 {
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 0.8em 0 0.5em;
+  }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h1 { font-size: 2em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h2 { font-size: 1.5em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h3 { font-size: 1.17em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h4 { font-size: 1em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h5 { font-size: 0.83em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) h6 { font-size: 0.67em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) p { margin: 1em 0; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) p:empty { min-height: 1em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) ul { list-style: disc outside; padding-left: 1.5em; margin: 1em 0; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) ol { list-style: decimal outside; padding-left: 1.5em; margin: 1em 0; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) ul ul,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) ol ul { list-style-type: circle; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) li { margin: 0.25em 0; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) blockquote { margin: 1em 2em; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) strong,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) b { font-weight: bold; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) em,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) i { font-style: italic; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) u,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) ins { text-decoration: underline; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) s,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) strike,
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) del { text-decoration: line-through; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) sub { vertical-align: sub; font-size: smaller; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) sup { vertical-align: super; font-size: smaller; }
+  :is(.dps-cms-content, [class*="2xl:w-[1280px]"]) a { color: #053B7A; text-decoration: underline; }
   @media (max-width: 767px) {
     main h1, main h2, main h3, main h4, main h5, main h6 { font-size: 28px !important; line-height: 1.25 !important; }
     .dps-cms-content h1, .dps-cms-content h2, .dps-cms-content h3,
@@ -121,6 +159,9 @@
     }
     .NavMenu > li { display: block; width: 100%; }
   }
+  /* Breadcrumb: wrap items on small screens instead of overflowing off-screen */
+  [aria-label="Breadcrumb"] ol { flex-wrap: wrap; row-gap: 0.35rem; }
+  [aria-label="Breadcrumb"] ol li { min-width: 0; }
 </style>
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/responsive.css">

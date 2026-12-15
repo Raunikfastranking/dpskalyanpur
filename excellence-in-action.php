@@ -64,7 +64,7 @@ include "includes/apis.php";
                     <?= $excellence_data['data']['sections'][1]['columns'][1]['content'] ?? "" ?>
                 </div>
             </div>
-            <div class="mt-10">
+            <div class="-mt-10">
                  <?= $excellence_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
         </div>

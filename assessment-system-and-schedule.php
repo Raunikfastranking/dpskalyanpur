@@ -18,7 +18,6 @@ include "includes/apis.php";
 
     <div class="main relative">
         <div class="bg-[url('assets/images/building.webp')] bg-top flex items-center text-center h-[300px] bg-cover bg-no-repeat">
-            >
             <div>
                 <h1 class="text-[32px] sm:hidden block font-[700] text-white text-left pl-4 mb-5 sm:mb-8 hr-line relative leading-9">
                    <?= dps_cms_plain_text($assessment_system_data['data']['sections'][0]['content_heading'] ?? "") ?>
@@ -91,7 +90,7 @@ include "includes/apis.php";
                 <?= $assessment_system_data['data']['sections'][1]['content'] ?? "" ?>
             </div>
             <div>
-                <?php foreach (array_slice($assessment_system_data['data']['sections'], 1) as $data) { ?>
+                <?php foreach (array_slice($assessment_system_data['data']['sections'], 2) as $data) { ?>
                     <?= $data['content'] ?? "" ?>
                 <?php } ?>
 

@@ -100,7 +100,7 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <div class="mt-5">
+            <div class="-mt-10">
                 <?= $language_skill_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
         </div>

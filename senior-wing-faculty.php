@@ -83,7 +83,7 @@ include "includes/apis.php";
                    <?= $senior_data['data']['sections'][1]['content'] ?? "" ?>
                 </div>
 
-                <div class=" bg-white p-4 mx-auto ">
+                <div class="-mt-10 bg-white p-4 mx-auto ">
                     <div class="overflow-x-auto  overflow-y-auto ">
                           <?= $senior_data['data']['sections'][2]['content'] ?? "" ?>
                     </div>

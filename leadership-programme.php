@@ -78,7 +78,7 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <div class="overflow-x-auto my-10">
+            <div class="overflow-x-auto -mt-10 mb-10">
                    <?= $leadership_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
 

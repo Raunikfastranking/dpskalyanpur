@@ -79,7 +79,11 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <?= $shiksha_kendr_data['data']['sections'][2]['content'] ?? "" ?>
+            <?php if (!empty($shiksha_kendr_data['data']['sections'][2]['content'])): ?>
+                <div class="-mt-10">
+                    <?= $shiksha_kendr_data['data']['sections'][2]['content'] ?>
+                </div>
+            <?php endif; ?>
         </div>
 
 

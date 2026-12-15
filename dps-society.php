@@ -88,7 +88,11 @@ include "includes/apis.php";
                       <?= $society_data['data']['sections'][1]['columns'][1]['content'] ?? "" ?>
                 </div>
             </div>
-           <?= $society_data['data']['sections'][2]['content'] ?? "" ?>
+           <?php if (!empty($society_data['data']['sections'][2]['content'])): ?>
+                <div class="-mt-10">
+                    <?= $society_data['data']['sections'][2]['content'] ?>
+                </div>
+            <?php endif; ?>
         </div>
 
     </div>

@@ -68,7 +68,7 @@ include "includes/apis.php";
                      <?= $our_moto_data['data']['sections'][1]['columns'][1]['content'] ?? "" ?>
                 </div>
             </div>
-            <div class="mt-4">
+            <div>
                  <?= $our_moto_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
             

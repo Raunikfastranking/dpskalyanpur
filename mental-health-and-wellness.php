@@ -69,7 +69,11 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <?= $mental_health_data['data']['sections'][2]['content'] ?? "" ?>
+            <?php if (!empty($mental_health_data['data']['sections'][2]['content'])): ?>
+                <div class="-mt-10">
+                    <?= $mental_health_data['data']['sections'][2]['content'] ?>
+                </div>
+            <?php endif; ?>
         </div>
 
 

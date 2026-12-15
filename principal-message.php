@@ -93,7 +93,11 @@ include "includes/apis.php";
                         scholars but also sensitive, compassionate and responsible young adults to the society.</p> -->
                 </div>
             </div>
-            <?= $principal_data['data']['sections'][2]['content'] ?? "" ?>
+            <?php if (!empty($principal_data['data']['sections'][2]['content'])): ?>
+                <div class="-mt-10">
+                    <?= $principal_data['data']['sections'][2]['content'] ?>
+                </div>
+            <?php endif; ?>
         </div>
 
     </div>

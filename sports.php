@@ -79,7 +79,7 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <div class="mt-4">
+            <div class="-mt-10">
                  <?= $sports_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
         </div>

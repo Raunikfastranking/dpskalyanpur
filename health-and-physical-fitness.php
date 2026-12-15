@@ -87,7 +87,7 @@ include "includes/apis.php";
                 </div>
             </div>
 
-            <div class="mt-4">
+            <div class="-mt-10">
                  <?= $health_physical_data['data']['sections'][2]['content'] ?? "" ?>
             </div>
         </div>

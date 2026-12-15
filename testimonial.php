@@ -252,7 +252,7 @@ foreach (($testimonial_data['data']['sections'] ?? []) as $sec) {
 
                         <div class="relative  sm:pt-5 pt-2 ">
 
-                            <ul class="tabs 2xl:ml-[432px] md:ml-[298px]  ml-[6px]">
+                            <ul class="tabs text-center">
                                 <li class="tab-link current" data-tab="tab-1">Image Testimonials</li>
                                 <li class="tab-link" data-tab="tab-2">Video Testimonials</li>
                             </ul>

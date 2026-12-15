@@ -100,7 +100,7 @@ include "includes/apis.php";
                 </div>
             </div>
         
-        <div class="mt-5">
+        <div class="-mt-10">
              <?= $junior_lab_data['data']['sections'][2]['content'] ?? "" ?>
         </div>
     </div>

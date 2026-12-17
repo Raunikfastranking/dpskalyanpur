@@ -34,6 +34,10 @@ include "includes/apis.php";
             list-style: none;
         }
 
+        .philosophy [data-glide-el="track"] > ul {
+            align-items: flex-start;
+        }
+
         ul.tabs {
             padding: 0px;
             list-style: none;
@@ -998,8 +1002,8 @@ $showPopup = !empty(trim($image)); // show popup only if image exists
   loading="lazy"
   decoding="async">
                             <div class="mt-2">
-                                <h2 class="text-[18px] font-[700] leading-5 text-blue-main"><?= $data['title'] ?></h2>
-                                <p class="text-gray-600 text-[16px] mt-1"><?= $data['description'] ?></p>
+                                <h2 class="text-[18px] font-[700] leading-5 text-blue-main" style="margin: 0; font-size: 18px; line-height: 1.25rem;"><?= $data['title'] ?></h2>
+                                <p class="text-gray-600 text-[16px] mt-1" style="margin: 4px 0 0;"><?= $data['description'] ?></p>
                             </div>
                         </li>
                      <?php }
@@ -1155,7 +1159,8 @@ $showPopup = !empty(trim($image)); // show popup only if image exists
 
                                         <button class="w-full rounded-full text-white bg-blue-main mt-5">
                                             <a href="<?= $data['link_url'] ?? "" ?>"
-                                                class="flex items-center gap-2 p-2 justify-center">
+                                                class="flex items-center gap-2 p-2 justify-center text-white"
+                                                style="color: #fff; text-decoration: none;">
                                                 Visit Website
 
                                                 <svg width="15" height="10" viewBox="0 0 15 10" fill="none"
@@ -1344,7 +1349,7 @@ $showPopup = !empty(trim($image)); // show popup only if image exists
                                                          fetchpriority="high"
   loading="lazy"
   decoding="async">
-                                                    <h2 class="font-[700] text-[16px] text-gray-100"><?= $data['title'] ?? "" ?></h2>
+                                                    <h2 class="font-[500] text-[16px] text-gray-100" style="font-size: 16px; font-weight: 500;"><?= $data['title'] ?? "" ?></h2>
                                                 </div>
                                                 <div class="sm:w-[50%] w-[90%] sm:mt-0 mt-3 sm:text-left text-center ">
                                                     <p class="testimonial-text text-[16px] text-gray-200 text-center sm:text-left clamp-2">
@@ -1513,6 +1518,31 @@ if (dismiss) {
     });
 }
 </script>
+    <script>
+        if (window.philosophy) {
+            var setPhilosophyHeight = function() {
+                var track = document.querySelector('.philosophy [data-glide-el="track"]');
+                if (!track) return;
+                var trackRect = track.getBoundingClientRect();
+                var maxH = 0;
+                track.querySelectorAll('ul > li').forEach(function(li) {
+                    var r = li.getBoundingClientRect();
+                    if (r.right > trackRect.left + 1 && r.left < trackRect.right - 1) {
+                        maxH = Math.max(maxH, li.offsetHeight);
+                    }
+                });
+                if (maxH > 0) {
+                    track.style.height = maxH + 'px';
+                }
+            };
+            philosophy.on(['mount.after', 'run.after', 'move.after', 'resize'], setPhilosophyHeight);
+            philosophy.on('run', function() { setTimeout(setPhilosophyHeight, 750); });
+            window.addEventListener('load', setPhilosophyHeight);
+            document.querySelectorAll('.philosophy img').forEach(function(img) {
+                img.addEventListener('load', setPhilosophyHeight);
+            });
+        }
+    </script>
     <script>
         $('.moreless-button').click(function() {
             const moreText = $(this).siblings('.moretext');

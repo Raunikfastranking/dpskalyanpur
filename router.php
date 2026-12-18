@@ -28,6 +28,12 @@ if (is_file($fsPath)) {
 if (is_dir($fsPath)) {
     $dirIndex = $fsPath . DIRECTORY_SEPARATOR . 'index.php';
     if (is_file($dirIndex)) {
+        $rawPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '';
+        if (!str_ends_with($rawPath, '/')) {
+            $query = $_SERVER['QUERY_STRING'] ?? '';
+            header('Location: ' . $uriPath . '/' . ($query !== '' ? '?' . $query : ''), true, 301);
+            return true;
+        }
         chdir(dirname($dirIndex));
         require $dirIndex;
         return true;

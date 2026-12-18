@@ -1,5 +1,6 @@
 <?php
 include "api.php";
+require_once dirname(__DIR__) . '/includes/cms-helpers.php';
 // print_r($landing_data);
 // print_r($header_footer_data[1]['meta_data']['footer_about']);
 ?>

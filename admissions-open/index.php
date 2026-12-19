@@ -459,8 +459,8 @@ require_once dirname(__DIR__) . '/includes/cms-helpers.php';
               <?= $landing_data['data']['sections'][6]['resolved_content']['media'][2]['content'] ?? "" ?>
             </div>
           </div>
-          <!-- Wrap 2nd row inside a flex col-span-3 -->
-          <div class="sm:col-span-3 sm:flex justify-center gap-6">
+          <!-- Wrap 2nd row inside a flex col-span-3 (contents = cards join the grid on mobile) -->
+          <div class="contents sm:col-span-3 sm:flex sm:justify-center sm:gap-6">
             <!-- Card 4 -->
             <div class="relative rounded-lg overflow-hidden shadow-md sm:mt-0 mt-4 w-full lg:max-w-sm">
               <img src="./assets/images/yellowbg-card.png" alt="Students"
@@ -473,7 +473,7 @@ require_once dirname(__DIR__) . '/includes/cms-helpers.php';
               </div>
             </div>
             <!-- Card 5 -->
-            <div class="relative rounded-lg overflow-hidden shadow-md sm:mt-0 mt-4 w-full lg:max-w-sm">
+            <div class="relative rounded-lg overflow-hidden shadow-md sm:mt-0 mt-4 w-full lg:max-w-sm col-span-2">
               <img src="./assets/images/greenbg-card.png" alt="Students"
                 class="w-full h-full object-cover absolute inset-0">
               <div class="relative flex flex-col p-4 text-white">
@@ -520,28 +520,28 @@ require_once dirname(__DIR__) . '/includes/cms-helpers.php';
             class="mb-10 text-center text-3xl font-bold text-[#014828]">
             Life At DPS
           </h2>
-          <div class="flex gap-5">
-            <div>
-              <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][0]['media_file'] ?? "" ?>" alt="Life 1" />
+          <div class="flex flex-col gap-4 sm:flex-row sm:gap-5">
+            <div class="min-w-0">
+              <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][0]['media_file'] ?? "" ?>" alt="Life 1" class="w-full h-auto" />
             </div>
-            <div>
+            <div class="min-w-0">
               <div>
-                <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][1]['media_file'] ?? "" ?>" alt="Life 2" />
+                <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][1]['media_file'] ?? "" ?>" alt="Life 2" class="w-full h-auto" />
               </div>
-              <div class="mt-5 flex gap-5">
-                <div><img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][2]['media_file'] ?? "" ?>" alt="Life 3" /></div>
-                <div><img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][3]['media_file'] ?? "" ?>" alt="Life 4" /></div>
+              <div class="mt-4 flex gap-4 sm:mt-5 sm:gap-5">
+                <div class="min-w-0"><img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][2]['media_file'] ?? "" ?>" alt="Life 3" class="w-full h-auto" /></div>
+                <div class="min-w-0"><img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][3]['media_file'] ?? "" ?>" alt="Life 4" class="w-full h-auto" /></div>
               </div>
             </div>
-            <div>
-              <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][4]['media_file'] ?? "" ?>" alt="Life 5" />
+            <div class="min-w-0">
+              <img src="<?= $api_url ?>/<?= $landing_data['data']['sections'][8]['resolved_content']['media'][4]['media_file'] ?? "" ?>" alt="Life 5" class="w-full h-auto" />
             </div>
           </div>
         </div>
       </section>
 
        <!-- Registration Banner -->
-      <section class="relative flex h-[600px] w-full items-center justify-center">
+      <section class="relative flex min-h-[480px] w-full items-center justify-center py-10 sm:h-[600px]">
         <img src="./assets/images/registration.png" alt="School Event"
           class="absolute inset-0 h-full w-full object-cover" />
         <div class="absolute inset-0 bg-[#014828] opacity-70"></div>
@@ -551,7 +551,7 @@ require_once dirname(__DIR__) . '/includes/cms-helpers.php';
         </div>
         <div class="relative z-20  p-5 ">
         
-          <div class="mt-5 w-[50%]">
+          <div class="mt-5 w-full sm:w-[50%]">
           <a href="#enquiryForm"
             class="rounded-[25px] bg-[#FFF701] px-3 py-2 text-[13px] font-medium  transition-all hover:bg-[#fff] text-[#005427] sm:px-20 sm:py-3 sm:text-[16px] whitespace-nowrap">Enquire Now</a>
      

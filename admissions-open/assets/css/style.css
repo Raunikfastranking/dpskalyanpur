@@ -244,3 +244,32 @@
    scale: 1;
  }
  }
+
+/* Mobile responsiveness: cap inline styles coming from CMS HTML
+   (CMS content has desktop font-size/width baked into style attributes,
+   which beat utility classes — only !important can override them) */
+@media screen and (max-width: 639.98px) {
+  .main-content [style*="font-size: 112px"] { font-size: 44px !important; }
+  .main-content [style*="font-size: 100px"] { font-size: 40px !important; }
+  .main-content [style*="font-size: 82px"]  { font-size: 34px !important; }
+  .main-content [style*="font-size: 70px"]  { font-size: 32px !important; }
+  .main-content [style*="font-size: 60px"]  { font-size: 28px !important; }
+  .main-content [style*="font-size: 48px"]  { font-size: 26px !important; }
+  .main-content [style*="font-size: 45px"]  { font-size: 24px !important; }
+  .main-content [style*="font-size: 30px"]  { font-size: 20px !important; }
+  .main-content [style*="font-size: 24px"]  { font-size: 18px !important; }
+
+  /* CMS inline fixed widths must not overflow the viewport */
+  .main-content [style*="width:"] { max-width: 100% !important; }
+
+  /* CMS inline negative margins overlap text on small screens */
+  .main-content [style*="margin-top: -"] { margin-top: 0 !important; }
+
+  /* Images never exceed their container */
+  .main-content img { max-width: 100%; height: auto; }
+}
+
+/* Absolutely-positioned <img> backgrounds must fill their card/section —
+   the global img{height:auto} reset otherwise keeps them at natural height,
+   leaving the bottom of the card uncoloured (white-on-white text) */
+.main-content img[class*="inset-0"] { height: 100%; }

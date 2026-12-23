@@ -1,5 +1,12 @@
 <?php
 include "includes/apis.php";
+$fl_cols = $financial_literacy_data['data']['sections'][1]['columns'] ?? [];
+$fl_img = [];
+$fl_text = '';
+foreach ($fl_cols as $c) {
+    if (empty($fl_img) && !empty($c['image_url'])) $fl_img = $c;
+    if ($fl_text === '' && trim(strip_tags($c['content'] ?? '')) !== '') $fl_text = $c['content'];
+}
 ?>
 <html lang="en">
 
@@ -72,10 +79,10 @@ include "includes/apis.php";
          <div class="2xl:w-[1280px] lg:w-[1024px] md:w-[767px] sm:w-[640px] sm:mx-auto sm:px-5 mx-3 sm:py-10 py-0 sm:p-20 p-0">
             <div class="md:flex gap-9 mt-6 mb-10">
                 <div class="md:w-[40%]">
-                    <img src="<?= $north_west_sports_data['data']['sections'][1]['columns'][0]['image_url'] ?? "" ?>" alt="<?= ms_esc_image_alt($north_west_sports_data['data']['sections'][1]['columns'][0] ?? [], 'Financial Literacy Image') ?>" class="w-[100%]">
+                    <img src="<?= $fl_img['image_url'] ?? "" ?>" alt="<?= ms_esc_image_alt($fl_img, 'Financial Literacy Image') ?>" class="w-[100%]">
                 </div>
                 <div class="md:w-[60%] sm:mt-0 mt-5">
-                    <?= $financial_literacy_data['data']['sections'][1]['columns'][1]['content'] ?? "" ?>
+                    <?= $fl_text ?>
                 </div>
             </div>
 

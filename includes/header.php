@@ -62,7 +62,7 @@ $pageDataMap = [
     "peer-educator-program" => $peer_educato_data,
     "shiksha-kendra" => $shiksha_kendr_data,
     "sewa" => $sewa_data,
-    "career-guidence-program" => $career_guidance_data,
+    "career-guidence-pragramme" => $career_guidance_data,
 
     "admission-overview" => $admission_overview_data,
     "admission-criteria" => $admission_criteria_data,
